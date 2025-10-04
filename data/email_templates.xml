@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Email template for target confirmation -->
+        <record id="email_template_target_confirmed" model="mail.template">
+            <field name="name">Sales Target: Target Confirmed</field>
+            <field name="model_id" ref="sales_target.model_sales_target"/>
+            <field name="subject">Your New Sales Target Details</field>
+            <field name="email_from">{{ (object.responsible_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.salesperson_id.email_formatted }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: Arial, sans-serif; color: #000000;">
+                    <p style="margin: 0px; padding: 0px; color: #000000;">Hello <t t-out="object.salesperson_id.name"/>,</p>
+                    <p style="margin: 5px 0px; padding: 0px; color: #000000;"><strong>Your New Sales Target Details:</strong></p>
+                    <table style="border-collapse: collapse; width: 100%; margin: 0px; padding: 0px;">
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Target Ref:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="object.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Salesperson:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="object.salesperson_id.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Responsible:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="object.responsible_id.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Start Date:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="object.start_date or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">End Date:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="object.end_date or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Target Point:</td>
+                            <td style="padding: 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">
+                                <t t-out="dict(object._fields['target_type'].selection)[object.target_type]"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Target Amount:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="format_amount(object.target_amount, object.currency_id)"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Target Achieved:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="format_amount(object.actual_achievement, object.currency_id)"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Difference:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="format_amount(object.theoretical_vs_actual_amount, object.currency_id)"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Target Achieved (in %):</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="'%.1f' % object.achievement_percentage"/>%</td>
+                        </tr>
+                    </table>
+                    <p style="margin: 5px 0px; padding: 0px; color: #000000;">Thanks,<br/><strong><t t-out="object.company_id.name or 'OMAX Informatics'"/></strong></p>
+                </div>
+            </field>
+        </record>
+
+        <!-- Email template for target closure -->
+        <record id="email_template_target_closed" model="mail.template">
+            <field name="name">Sales Target: Target Closed</field>
+            <field name="model_id" ref="sales_target.model_sales_target"/>
+            <field name="subject">Sales Target Closed: {{ object.name }} - Achievement: {{ '%.1f' % object.achievement_percentage }}%</field>
+            <field name="email_from">{{ (object.responsible_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.salesperson_id.email_formatted }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: Arial, sans-serif; color: #000000;">
+                    <p style="margin: 0px; padding: 0px; color: #000000;">Dear <t t-out="object.salesperson_id.name"/>,</p>
+                    <p style="margin: 5px 0px; padding: 0px; color: #000000;">Your sales target has been closed. Here are the final results:</p>
+                    <table style="border-collapse: collapse; width: 100%; margin: 0px; padding: 0px;">
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Target Name:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="object.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Target Amount:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="format_amount(object.target_amount, object.currency_id)"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Actual Achievement:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="format_amount(object.actual_achievement, object.currency_id)"/></td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Achievement Percentage:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="'%.1f' % object.achievement_percentage"/>%</td>
+                        </tr>
+                        <tr>
+                            <td style="width:140px; padding: 2px 2px 2px 0px; font-weight: bold; color: #000000; white-space: nowrap;">Period:</td>
+                            <td style="padding: 2px 0px; color: #000000; white-space: nowrap;"><t t-out="object.start_date or ''"/> to <t t-out="object.end_date or ''"/></td>
+                        </tr>
+                    </table>
+                    <t t-if="object.achievement_percentage &gt;= 100">
+                        <p style="margin: 5px 0px; padding: 0px; color: #000000; font-weight: bold;">Congratulations! You have achieved your target!</p>
+                    </t>
+                    <t t-else="">
+                        <p style="margin: 5px 0px; padding: 0px; color: #000000;">You achieved <t t-out="'%.1f' % object.achievement_percentage"/>% of your target. Keep up the good work!</p>
+                    </t>
+                    <p style="margin: 5px 0px; padding: 0px; color: #000000;">Best regards,<br/><strong><t t-out="object.responsible_id.name"/></strong></p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

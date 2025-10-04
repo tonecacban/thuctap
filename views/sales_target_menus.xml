@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+                <!-- Menu cha: Sales Target -->
+                <menuitem id="menu_sales_target"
+                          name="Sales Target"
+                          parent="sale.sale_menu_root"
+                          sequence="45"
+                          groups="sales_team.group_sale_manager"/>
+
+                <!-- Menu con: Salesperson Sales Target -->
+                <menuitem id="menu_salesperson_sales_target"
+                          name="Salesperson Sales Target"
+                          parent="menu_sales_target"
+                          action="action_sales_target"
+                          sequence="10"
+                          groups="sales_team.group_sale_manager"/>
+    </data>
+</odoo>
